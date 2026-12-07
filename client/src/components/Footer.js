@@ -1,66 +1,147 @@
-import React from 'react';
-import Logo from '../assets/icons/cva-logo.svg';
-import { Link } from 'react-router-dom';
-import {FaFacebookF, FaInstagram, FaTwitter} from 'react-icons/fa';
-import './Footer.css';
+import React from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import LogoMark from "../assets/icons/cva-logo.svg";
+import { COMPANY_INFO } from "../data/cvaData";
+import "./Footer.css";
 
 function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleGalleryClick = (e) => {
+    e.preventDefault();
+    if (location.pathname === "/") {
+      const target = document.getElementById("gallery");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else {
+      navigate("/#gallery");
+    }
+  };
+
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-section">
-          <img src={Logo} alt="CVA Logo" style={{ width: '100px', height: '100px' }}/>
-          <h3>CVA Group</h3>
-          <p>A diversified Nigerian company driving sustainable growth through agriculture, food processing, construction, logistics, and capacity development.</p>
-        </div>
+    <footer className="cva-footer">
+      <div className="cva-container">
+        <div className="cva-footer-grid">
+          <div className="cva-footer-brand-col">
+            <div className="cva-footer-brand-row">
+              <img
+                src={LogoMark}
+                alt="CVA Group Logo"
+                width="36"
+                height="36"
+                className="cva-footer-logo"
+              />
+              <div>
+                <p className="cva-footer-brand-name">{COMPANY_INFO.name}</p>
+                <p className="cva-footer-brand-descriptor">
+                  {COMPANY_INFO.descriptor}
+                </p>
+              </div>
+            </div>
+            <p className="cva-footer-tagline">{COMPANY_INFO.tagline}</p>
+            <p className="cva-footer-summary">
+              Transforming agricultural opportunities into structured, commercially
+              viable enterprises across Nigeria and wider African markets.
+            </p>
+            <p className="cva-footer-legal-id">
+              Operating Company: {COMPANY_INFO.operatingCompany} · {COMPANY_INFO.rcNumber}
+            </p>
+          </div>
 
-        <div className="footer-section">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/ourbusinesses">Our Businesses</Link></li>
-            <li><Link to="/blog">News</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-          </ul>
-        </div>
+          <div className="cva-footer-col">
+            <h3 className="cva-footer-heading">Navigation</h3>
+            <ul className="cva-footer-list">
+              <li>
+                <Link to="/">Home</Link>
+              </li>
+              <li>
+                <Link to="/about">About Us</Link>
+              </li>
+              <li>
+                <Link to="/services">Services</Link>
+              </li>
+              <li>
+                <a href="/#gallery" onClick={handleGalleryClick}>
+                  Gallery
+                </a>
+              </li>
+              <li>
+                <Link to="/news">News &amp; Insights</Link>
+              </li>
+              <li>
+                <Link to="/contact">Contact Us</Link>
+              </li>
+            </ul>
+          </div>
 
-        <div className="footer-section">
-          <h4>Our Businesses</h4>
-          <ul>
-            <li><Link to="/agriculture">Agriculture & Farming</Link></li>
-            <li><Link to="/foodprocessing">Food Processing</Link></li>
-            <li><Link to="/construction">Logistics & Distribution</Link></li>
-            <li><Link to="/logistics">Construction</Link></li>
-            <li><Link to="/capacitydevelopment">Capacity Development</Link></li>
-          </ul>
-        </div>
+          <div className="cva-footer-col">
+            <h3 className="cva-footer-heading">Services</h3>
+            <ul className="cva-footer-list">
+              <li>
+                <Link to="/services#agribusiness-development">
+                  Agribusiness Development
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#agricultural-project-development">
+                  Agricultural Project Development
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#production-systems">
+                  Production Systems Support
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#value-addition">
+                  Value Addition &amp; Market Access
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#business-advisory">
+                  Business Advisory &amp; Support
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-        <div className="footer-section">
-          <h4>Contact Info</h4>
-          <p><strong>Email:</strong> info@cva.com.ng</p>
-          <p><strong>Phone:</strong> +234 703 810 0100</p>
-          <p><strong>Address:</strong> Plot 4, Iwofe Road, Rivers State, Nigeria</p>
-        </div>
-
-        <div className="footer-section">
-          <h4>Follow Us</h4>
-          <div className="social-links">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-link">
-              <FaFacebookF/> <span className="social-text">Facebook</span>
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-link">
-              <FaInstagram/> <span className="social-text">Instagram</span>
-            </a>
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="social-link">
-              <FaTwitter/> <span className="social-text">Twitter</span>
-            </a>
+          <div className="cva-footer-col">
+            <h3 className="cva-footer-heading">Corporate Office</h3>
+            <div className="cva-footer-contact-list">
+              <p>{COMPANY_INFO.address}</p>
+              <p>
+                <a href={`mailto:${COMPANY_INFO.email}`}>
+                  {COMPANY_INFO.email}
+                </a>
+              </p>
+              <p>
+                <a href="tel:+2348089846715">+234 808 984 6715</a>
+                <br />
+                <a href="tel:+2347033754215">+234 703 375 4215</a>
+              </p>
+              <p>
+                <a
+                  href={COMPANY_INFO.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {COMPANY_INFO.website}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-     
-      
+        <div className="cva-footer-bottom">
+          <p>
+            &copy; {new Date().getFullYear()} {COMPANY_INFO.name} ·{" "}
+            {COMPANY_INFO.operatingCompany} ({COMPANY_INFO.rcNumber}). All rights reserved.
+          </p>
+          <p>Port Harcourt, Rivers State, Nigeria</p>
+        </div>
+      </div>
     </footer>
   );
 }

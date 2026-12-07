@@ -1,60 +1,174 @@
-import React, { useState, useEffect, useRef } from 'react';
-import './Navbar.css';
-import { Link, useLocation } from 'react-router-dom';
-import Logo from '../assets/icons/cva-logo-text.svg';
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import LogoMark from "../assets/icons/cva-logo.svg";
+import "./Navbar.css";
 
 function Navbar() {
   const location = useLocation();
-  const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const navbarRef = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (navbarRef.current && !navbarRef.current.contains(event.target)) {
-        setIsOpen(false);
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMenuOpen(false);
       }
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
-  return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} ref={navbarRef}>
-      <div className="navbar-container">
-        <a href="/" className="navbar-logo">
-          <img src={Logo} alt="CVA Logo" className="logo-image" />
-        </a>
+  const handleGalleryClick = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (location.pathname === "/") {
+      const target = document.getElementById("gallery");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else {
+      navigate("/#gallery");
+    }
+  };
 
-        <button
-          className={`hamburger ${isOpen ? 'active' : ''}`}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
-        </button>
-        <span className='navbar-links-container'>
-          <ul className={`nav-menu ${isOpen ? 'active' : ''}`}>
-            <li><Link to="/" className={location.pathname === '/' ? 'active' : ''} onClick={() => setIsOpen(false)}>Home</Link></li>
-            <li><Link to="/about" className={location.pathname === '/about' ? 'active' : ''} onClick={() => setIsOpen(false)}>About</Link></li>
-            <li><Link to="/ourbusinesses" className={location.pathname === '/ourbusinesses' ? 'active' : ''} onClick={() => setIsOpen(false)}>Our Businesses</Link></li>
-            <li><Link to="/blog" className={location.pathname === '/blog' ? 'active' : ''} onClick={() => setIsOpen(false)}>News</Link></li>
-            <li><Link to="/contact" className={location.pathname === '/contact' ? 'active' : ''} onClick={() => setIsOpen(false)}>Contact Us</Link></li>
-          </ul>
-        </span>
+  const isNewsActive =
+    location.pathname === "/news" ||
+    location.pathname.startsWith("/news/") ||
+    location.pathname === "/blog";
+
+  return (
+    <header
+      className={`cva-header ${scrolled ? "is-scrolled" : ""}`}
+      ref={navRef}
+    >
+      <div className="cva-container cva-header-inner">
+        {/* Zone 1: Brand Wordmark */}
+        <Link to="/" className="cva-brand" aria-label="CVA Group Home">
+          <img
+            src={LogoMark}
+            alt=""
+            className="cva-brand-mark"
+            width="30"
+            height="30"
+          />
+          <span className="cva-brand-wordmark">CVA Group</span>
+        </Link>
+
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav className="cva-nav-desktop" aria-label="Primary navigation">
+          <Link
+            to="/"
+            className={`cva-nav-link ${
+              location.pathname === "/" && location.hash !== "#gallery"
+                ? "is-active"
+                : ""
+            }`}
+          >
+            Home
+          </Link>
+          <Link
+            to="/about"
+            className={`cva-nav-link ${
+              location.pathname === "/about" ? "is-active" : ""
+            }`}
+          >
+            About
+          </Link>
+          <Link
+            to="/services"
+            className={`cva-nav-link ${
+              location.pathname === "/services" ? "is-active" : ""
+            }`}
+          >
+            Services
+          </Link>
+          <a
+            href="/#gallery"
+            onClick={handleGalleryClick}
+            className={`cva-nav-link ${
+              location.pathname === "/" && location.hash === "#gallery"
+                ? "is-active"
+                : ""
+            }`}
+          >
+            Gallery
+          </a>
+          <Link
+            to="/news"
+            className={`cva-nav-link ${isNewsActive ? "is-active" : ""}`}
+          >
+            News
+          </Link>
+        </nav>
+
+        {/* Zone 3: Single Primary Action */}
+        <div className="cva-header-actions">
+          <Link to="/contact" className="cva-header-cta">
+            <span>Contact Us</span>
+            <span className="cva-header-cta-icon" aria-hidden="true">
+              <FiArrowUpRight />
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            className="cva-mobile-toggle"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {menuOpen ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
       </div>
-    </nav>
+
+      {/* Mobile Drawer */}
+      {menuOpen && (
+        <nav className="cva-mobile-drawer" aria-label="Mobile navigation">
+          <div className="cva-container cva-mobile-drawer-inner">
+            <Link to="/" className="cva-mobile-link">
+              Home
+            </Link>
+            <Link to="/about" className="cva-mobile-link">
+              About
+            </Link>
+            <Link to="/services" className="cva-mobile-link">
+              Services
+            </Link>
+            <a
+              href="/#gallery"
+              onClick={handleGalleryClick}
+              className="cva-mobile-link"
+            >
+              Gallery
+            </a>
+            <Link to="/news" className="cva-mobile-link">
+              News
+            </Link>
+            <Link to="/contact" className="btn-primary-cva cva-mobile-cta">
+              <span>Contact Us</span>
+              <span className="btn-circle-arrow" aria-hidden="true">
+                <FiArrowUpRight />
+              </span>
+            </Link>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }
 

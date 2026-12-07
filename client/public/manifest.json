@@ -1,6 +1,6 @@
 {
-  "short_name": "CVA Multi",
-  "name": "CVA Multi Services Nigeria Ltd",
+  "short_name": "CVA Group",
+  "name": "CVA Group | CVA Multi Services Nigeria Limited",
   "icons": [
     {
       "src": "favicon.svg",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#203264",
-  "background_color": "#ffffff"
+  "theme_color": "#133826",
+  "background_color": "#F7F6F2"
 }

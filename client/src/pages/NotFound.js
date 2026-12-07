@@ -1,31 +1,35 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { FaHome, FaExclamationTriangle } from 'react-icons/fa';
-import './NotFound.css';
+import React from "react";
+import { Link } from "react-router-dom";
+import { FiArrowLeft } from "react-icons/fi";
+import "./NotFound.css";
 
-const NotFound = () => {
+function NotFound() {
   return (
-    <div className="notfound-page">
-      <div className="notfound-content">
-        <div className="error-code">404</div>
-        <div className="error-icon">
-          <FaExclamationTriangle />
+    <div className="not-found-page">
+      <section className="page-header-band">
+        <div className="cva-container">
+          <span className="section-kicker">404</span>
+          <h1>Page Not Found</h1>
+          <p>
+            The requested page is unavailable or has been moved within the CVA Group
+            website.
+          </p>
         </div>
-        <h1>Page Not Found</h1>
-        <p>
-          Oops! The page you're looking for doesn't exist or has been moved. 
-          Let's get you back on track.
-        </p>
-        <Link to="/" className="back-home-btn">
-          <FaHome /> Back to Homepage
-        </Link>
-      </div>
-      <div className="notfound-decoration">
-        <div className="circle-1"></div>
-        <div className="circle-2"></div>
-      </div>
+      </section>
+
+      <section className="section-block section-surface-white">
+        <div className="cva-container cva-notfound-actions">
+          <Link to="/" className="btn-primary-cva">
+            <FiArrowLeft aria-hidden="true" />
+            <span>Return to Homepage</span>
+          </Link>
+          <Link to="/services" className="btn-secondary-cva">
+            <span>Explore Services</span>
+          </Link>
+        </div>
+      </section>
     </div>
   );
-};
+}
 
 export default NotFound;

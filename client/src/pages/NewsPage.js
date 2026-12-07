@@ -1,136 +1,282 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-import { Link } from 'react-router-dom';
-import API_BASE_URL from '../api/config';
-import { FaCalendarAlt, FaUser } from 'react-icons/fa';
-import './NewsPage.css';
+import React, { useEffect, useState, useMemo } from "react";
+import { Link } from "react-router-dom";
+import axios from "axios";
+import { FiArrowUpRight } from "react-icons/fi";
+import API_BASE_URL from "../api/config";
+import { EDITORIAL_INSIGHTS, IMAGES } from "../data/cvaData";
+import "./NewsPage.css";
 
-// Import images (using placeholders/existing assets for now)
-import HeroImage from "../assets/images/hero-image1.png";
-import RiceFarming from "../assets/images/rice-farming.jpg";
-import Training from "../assets/images/training-academy.jpg";
-import TechAgri from "../assets/images/ourbusinesses-3.png"; // Food processing represents tech in ag
+const CATEGORIES = [
+  "All",
+  "Business Insights",
+  "Industry Updates",
+  "Project Updates",
+  "Company Announcements"
+];
 
-const NewsPage = () => {
+function NewsPage() {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [industryArticles, setIndustryArticles] = useState([]);
+  const [loadingIndustry, setLoadingIndustry] = useState(true);
+  const [selectedExternal, setSelectedExternal] = useState(null);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const [newsItems, setNewsItems] = useState([
-    {
-      id: 1,
-      title: "5 Ways Technology Is Transforming Agriculture in Nigeria",
-      excerpt: "Discover how smart platforms, drones, and traceability tools are revolutionizing the agri-value chain, increasing yields and ensuring food security across the nation.",
-      image: TechAgri,
-      date: "December 1, 2025",
-      author: "CVA Editorial",
-      category: "Technology"
-    },
-    {
-      id: 2,
-      title: "Why Hybrid Distribution Is the Future of Logistics",
-      excerpt: "Learn how CVA's hybrid logistics model empowers both manufacturers and retailers for nationwide reach, reducing costs and improving delivery times.",
-      image: HeroImage,
-      date: "November 28, 2025",
-      author: "Logistics Team",
-      category: "Logistics"
-    },
-    {
-      id: 3,
-      title: "Empowering Farmers Through Digital Training",
-      excerpt: "Explore how CVA’s workshops are preparing the next generation of farmers for technology-enabled farming and smarter delivery systems.",
-      image: Training,
-      date: "November 15, 2025",
-      author: "Community Outreach",
-      category: "Development"
-    }
-  ]);
-
   useEffect(() => {
+    let active = true;
     const fetchNews = async () => {
       try {
         const response = await axios.get(`${API_BASE_URL}/api/news/blog`);
-        if (response.data && response.data.articles) {
-          const apiNews = response.data.articles.map((article, index) => ({
-            id: index + 4, // Start IDs after hardcoded ones
+        if (!active) return;
+        const raw = response.data && Array.isArray(response.data.articles)
+          ? response.data.articles
+          : [];
+        const formatted = raw
+          .filter((article) => article && article.title && article.title !== "[Removed]")
+          .slice(0, 4)
+          .map((article, index) => ({
+            id: `industry-${index}`,
+            type: "external",
+            filterGroup: "Industry Updates",
+            category: "Industry Update",
             title: article.title,
-            excerpt: article.description || "Read more about this topic...",
-            image: article.urlToImage || HeroImage, // Fallback image
-            date: new Date(article.publishedAt).toLocaleDateString(),
-            author: article.author || article.source.name || "CVA News",
-            category: "General"
-          })).slice(0, 6); // Limit to 6 items
-
-          // Combine with hardcoded or replace? Let's append for now to show both
-          setNewsItems(prev => [...prev, ...apiNews]);
-        }
-      } catch (error) {
-        console.error("Error fetching news:", error);
+            excerpt:
+              article.description ||
+              "External agricultural industry report retrieved via News feed.",
+            content: article.content || article.description || "",
+            image: article.urlToImage || IMAGES.riceFarming,
+            alt: article.title,
+            date: article.publishedAt
+              ? new Date(article.publishedAt).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric"
+                })
+              : "Recent",
+            source: (article.source && article.source.name) || "Industry Wire",
+            url: article.url
+          }));
+        setIndustryArticles(formatted);
+      } catch (err) {
+        console.warn("Industry news feed unavailable:", err.message);
+      } finally {
+        if (active) setLoadingIndustry(false);
       }
     };
 
     fetchNews();
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const briefArticles = useMemo(
+    () =>
+      EDITORIAL_INSIGHTS.map((item) => ({
+        ...item,
+        type: "internal",
+        filterGroup: "Business Insights",
+        source: "CVA Group Editorial"
+      })),
+    []
+  );
+
+  const combinedArticles = useMemo(() => {
+    const all = [...briefArticles, ...industryArticles];
+    if (activeCategory === "All") return all;
+    return all.filter((item) => item.filterGroup === activeCategory);
+  }, [activeCategory, briefArticles, industryArticles]);
+
+  const featuredArticle = briefArticles[0];
 
   return (
     <div className="news-page">
-      {/* Hero Section */}
-      <section className="news-hero">
-        <div className="news-hero-content">
-          <h1>News & Insights</h1>
-          <p>Stay updated with the latest developments, success stories, and industry insights from CVA Group.</p>
+      <section className="page-header-band">
+        <div className="cva-container">
+          <span className="section-kicker">Publications &amp; Sector Desk</span>
+          <h1>News &amp; Insights</h1>
+          <p>
+            Agribusiness perspectives, value-chain reference briefs, and agricultural
+            industry updates relevant to enterprise development in Nigeria and Africa.
+          </p>
         </div>
       </section>
 
-      <div className="news-container">
-        {/* Featured Article */}
-        <article className="featured-article">
-          <div className="featured-image">
-            <img src={RiceFarming} alt="Rice Farming Success" />
-          </div>
-          <div className="featured-content">
-            <span className="article-tag">Featured Story</span>
-            <h2>Boosting Local Rice Production: A Success Story</h2>
-            <div className="article-meta">
-              <span><FaCalendarAlt /> December 3, 2025</span>
-              <span><FaUser /> CVA Agriculture</span>
+      <section className="section-block section-surface-white">
+        <div className="cva-container">
+          {/* Featured Reference Brief */}
+          <article className="cva-featured-brief">
+            <div className="cva-featured-media image-fallback-frame">
+              <img
+                src={featuredArticle.image}
+                alt={featuredArticle.alt}
+                referrerPolicy="no-referrer"
+              />
             </div>
-            <p>
-              Our recent initiative to support local rice farmers has yielded record-breaking harvests. 
-              By providing high-quality seeds, modern machinery, and expert guidance, we are not just 
-              farming rice; we are cultivating prosperity for rural communities and ensuring food 
-              sufficiency for Nigeria.
-            </p>
-            <Link to="#" className="read-more-btn">
-              Read Full Story <span>&rarr;</span>
-            </Link>
-          </div>
-        </article>
+            <div className="cva-featured-body">
+              <div className="cva-article-meta-line">
+                <span>{featuredArticle.category}</span>
+                <span aria-hidden="true">·</span>
+                <span>{featuredArticle.date}</span>
+                <span aria-hidden="true">·</span>
+                <span>{featuredArticle.readTime}</span>
+              </div>
+              <h2>{featuredArticle.title}</h2>
+              <p>{featuredArticle.excerpt}</p>
+              <Link to={`/news/${featuredArticle.id}`} className="btn-primary-cva">
+                <span>Read Article</span>
+                <span className="btn-circle-arrow" aria-hidden="true">
+                  <FiArrowUpRight />
+                </span>
+              </Link>
+            </div>
+          </article>
 
-        {/* News Grid */}
-        <div className="news-articles-grid">
-          {newsItems.map((item) => (
-            <article key={item.id} className="news-article-card">
-              <div className="card-image">
-                <img src={item.image} alt={item.title} />
-              </div>
-              <div className="card-content">
-                <span className="article-tag">{item.category}</span>
-                <h3>{item.title}</h3>
-                <div className="article-meta">
-                  <span>{item.date}</span>
-                </div>
-                <p>{item.excerpt}</p>
-                <Link to="#" className="read-more-btn">
-                  Read Article <span>&rarr;</span>
-                </Link>
-              </div>
-            </article>
-          ))}
+          {/* Filter Tabs */}
+          <div className="cva-news-toolbar">
+            <div
+              className="cva-news-filters"
+              role="tablist"
+              aria-label="Filter news by category"
+            >
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === cat}
+                  className={`cva-filter-tab ${
+                    activeCategory === cat ? "is-active" : ""
+                  }`}
+                  onClick={() => setActiveCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Articles Grid / Empty State */}
+          {loadingIndustry && activeCategory === "Industry Updates" ? (
+            <div className="cva-news-empty">
+              <p>Loading agricultural industry updates...</p>
+            </div>
+          ) : combinedArticles.length === 0 ? (
+            <div className="cva-news-empty">
+              <h3>No {activeCategory} Published Yet</h3>
+              <p>
+                Official {activeCategory.toLowerCase()} from CVA Group will appear here
+                once published. In the meantime, explore our agribusiness reference
+                briefs or contact our office directly.
+              </p>
+              <button
+                type="button"
+                className="btn-secondary-cva"
+                onClick={() => setActiveCategory("All")}
+              >
+                View All Insights
+              </button>
+            </div>
+          ) : (
+            <div className="cva-news-grid">
+              {combinedArticles.map((article) => (
+                <article key={article.id} className="cva-news-card">
+                  <div className="cva-news-card-media image-fallback-frame">
+                    <img
+                      src={article.image}
+                      alt={article.alt}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        e.currentTarget.src = IMAGES.riceFarming;
+                      }}
+                    />
+                  </div>
+                  <div className="cva-news-card-body">
+                    <div className="cva-article-meta-line">
+                      <span>{article.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.date}</span>
+                    </div>
+                    <h3 className="cva-news-card-title">{article.title}</h3>
+                    <p className="cva-news-card-excerpt">{article.excerpt}</p>
+                    <div className="cva-news-card-footer">
+                      {article.type === "internal" ? (
+                        <Link
+                          to={`/news/${article.id}`}
+                          className="editorial-link"
+                        >
+                          Read Brief
+                          <FiArrowUpRight aria-hidden="true" />
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className="editorial-link cva-link-button"
+                          onClick={() => setSelectedExternal(article)}
+                        >
+                          Read Summary
+                          <FiArrowUpRight aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
+      </section>
+
+      {/* Reader Modal for External Industry Articles */}
+      {selectedExternal && (
+        <div
+          className="cva-reader-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedExternal.title}
+          onClick={() => setSelectedExternal(null)}
+        >
+          <div
+            className="cva-reader-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="cva-reader-modal-top">
+              <div className="cva-article-meta-line">
+                <span>{selectedExternal.source}</span>
+                <span aria-hidden="true">·</span>
+                <span>{selectedExternal.date}</span>
+              </div>
+              <button
+                type="button"
+                className="cva-reader-close"
+                onClick={() => setSelectedExternal(null)}
+              >
+                Close
+              </button>
+            </div>
+            <h2>{selectedExternal.title}</h2>
+            <p className="cva-reader-excerpt">{selectedExternal.excerpt}</p>
+            {selectedExternal.url && (
+              <a
+                href={selectedExternal.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-cva"
+              >
+                <span>Open Original Source</span>
+                <span className="btn-circle-arrow" aria-hidden="true">
+                  <FiArrowUpRight />
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
-};
+}
 
 export default NewsPage;

@@ -28,7 +28,6 @@ router.get('/blog', async (req, res) => {
     res.status(200).json(response.data)
   } catch (error) {
     console.log('Error fetching blog:', error?.message);
-    res.send(error?.message);
     res.status(500).json({ error: 'Failed to fetch news' });
   }
 });

@@ -14,7 +14,10 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     try {
       const API_KEY = process.env.NEWS_API_KEY;
-      const NEWS_URL = `https://newsapi.org/v2/top-headlines?country=us&category=technology&apiKey=${API_KEY}`;
+      if (!API_KEY) {
+        return res.status(200).json({ status: 'ok', articles: [] });
+      }
+      const NEWS_URL = `https://newsapi.org/v2/everything?q=agribusiness+OR+agriculture+Nigeria+OR+aquaculture&language=en&sortBy=publishedAt&pageSize=6&apiKey=${API_KEY}`;
       
       const response = await fetch(NEWS_URL);
       const data = await response.json();

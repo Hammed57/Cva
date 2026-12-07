@@ -1,172 +1,198 @@
-.about-page {
-    padding: 0px 0px;
+.cva-about-overview-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 52px;
+  align-items: stretch;
 }
 
-.about-hero {
-    background: linear-gradient(135deg, var(--primary-blue) 0%, #1e4a7a 100%);
-    min-height: 50vh;
-    display: flex;
+.cva-about-overview-text p {
+  font-size: 1.03125rem;
+  line-height: 1.72;
+  margin-bottom: 18px;
+}
+
+.cva-about-facts {
+  margin-top: 28px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.cva-about-fact-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cva-fact-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cva-fact-value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.cva-about-overview-media {
+  border-radius: var(--radius-lg);
+  min-height: 360px;
+  border: 1px solid var(--border-subtle);
+}
+
+.cva-about-overview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Purpose, Mission, Vision */
+.cva-pmv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cva-pmv-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+}
+
+.cva-pmv-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+}
+
+.cva-pmv-card h2 {
+  font-size: 1.375rem;
+  margin-bottom: 12px;
+}
+
+.cva-pmv-card p {
+  font-size: 0.96875rem;
+  line-height: 1.7;
+}
+
+/* Core Values */
+.cva-values-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.cva-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cva-value-card {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 26px 22px;
+}
+
+.cva-value-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+.cva-value-card h3 {
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+
+.cva-value-card p {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+}
+
+/* Leadership & Geographic Focus */
+.cva-leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.cva-leadership-card,
+.cva-geo-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+}
+
+.cva-leadership-card h2,
+.cva-geo-card h2 {
+  font-size: 1.65rem;
+  margin-bottom: 8px;
+}
+
+.cva-leadership-role {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+  margin-bottom: 18px;
+}
+
+.cva-leadership-bio,
+.cva-geo-card p {
+  font-size: 1rem;
+  line-height: 1.72;
+  margin-bottom: 16px;
+}
+
+.cva-geo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 1024px) {
+  .cva-about-overview-grid,
+  .cva-pmv-grid,
+  .cva-leadership-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cva-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cva-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cva-about-fact-row {
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #ffffff;
-    padding: 5rem 2rem 3rem;
-}
+    gap: 4px;
+  }
 
-.about-hero h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    font-family: var(--font-serif);
-}
-
-.about-hero p {
-    font-size: var(--font-size-md);
-    max-width: max-content;
-    margin: 0 auto;
-    opacity: 0.9;
-}
-
-.about-content {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 40px;
-    padding: 60px 20px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.about-text {
-    flex: 1;
-    min-width: 300px;
-}
-
-.about-text h2 {
-    color: var(--primary-blue);
-    margin-top: 20px;
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-
-.about-text p {
-    font-size: var(--font-size-md);
-    margin: 10px 0;
-    line-height: 1.6;
-
-}
-
-.about-text ul {
-    list-style: none;
-    padding-left: 0;
-}
-
-.about-text li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0;
-    font-weight: 500;
-    color: var(--primary-blue);
-}
-
-.feature-icon {
-    color: var(--primary-green);
-    font-size: 1.25rem;
-}
-
-.timeline-section {
-    padding: 5rem 20px;
-    background-color: var(--light-gray);
-    text-align: center;
-}
-
-.timeline-section h2 {
-    font-size: 2rem;
-    color: var(--primary-blue);
-    margin-bottom: 40px;
-}
-
-.timeline {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    padding-left: 30px;
-    border-left: 4px solid var(--primary-blue);
-}
-
-.timeline-item {
-    margin-bottom: 40px;
-    position: relative;
-}
-
-.timeline-year {
-    font-weight: bold;
-    color: var(--primary-blue);
-    background-color: #e6eef7;
-    padding: 8px 14px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-    display: inline-block;
-}
-
-.timeline-content {
-    max-width: 600px;
-    background-color: white;
-    padding: 2.5rem;
-    border-radius: 24px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+  .cva-fact-value {
     text-align: left;
-    border: 1px solid rgba(0, 0, 0, 0.03);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.timeline-content:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 50px rgba(0, 85, 153, 0.1);
-}
-
-.timeline-content h3 {
-    margin-top: 0;
-    color: var(--primary-blue);
-}
-
-
-
-/* Responsive */
-@media (max-width: 768px) {
-    .about-content {
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-    }
-    
-    .about-hero {
-        padding: 60px 20px;
-        height: auto;
-    }
-    
-    .about-text {
-        flex: 1;
-        justify-content: center;
-        align-items: center;
-        min-width: 300px;
-    }
-    .timeline-section {
-        padding: 60px 20px;
-    }
-
-}
-
-
-@media (max-width: 768px) {
-    .timeline {
-        padding-left: 15px;
-    }
-
-    .timeline-content {
-        padding: 15px;
-    }
+  }
 }
