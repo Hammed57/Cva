@@ -44,15 +44,20 @@ app.use((err, req, res, next) => {
   next(err);
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on http://0.0.0.0:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on http://0.0.0.0:${PORT}`);
+  });
 
-cron.schedule('0 */6 * * *', async () => {
-  try {
-    await axios.get(`http://localhost:${PORT}/api/news/fetch-news`);
-    console.log('News fetched at', new Date());
-  } catch (err) {
-    console.warn('Cron news fetch skipped:', err.message);
-  }
-});
+  cron.schedule('0 */6 * * *', async () => {
+    try {
+      const baseUrl = process.env.SERVER_URL || `http://localhost:${PORT}`;
+      await axios.get(new URL('/api/news/fetch-news', baseUrl).toString());
+      console.log('News fetched at', new Date());
+    } catch (err) {
+      console.warn('Cron news fetch skipped:', err.message);
+    }
+  });
+}
+
+module.exports = app;
