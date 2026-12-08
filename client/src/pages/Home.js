@@ -222,8 +222,8 @@ function Home() {
               </p>
               <div className="cva-why-photo image-fallback-frame">
                 <img
-                  src={IMAGES.academy}
-                  alt="Field agronomist leading practical enterprise training on irrigated crops"
+                  src={IMAGES.treeNursery}
+                  alt="Shaded commercial tree-crop seedling nursery managed under structured farm systems"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />

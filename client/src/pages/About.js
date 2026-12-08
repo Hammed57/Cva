@@ -68,8 +68,8 @@ function About() {
 
             <div className="cva-about-overview-media image-fallback-frame">
               <img
-                src={IMAGES.hero}
-                alt="Commercial agricultural plots and aquaculture infrastructure"
+                src={IMAGES.concreteFacility}
+                alt="CVA indoor commercial concrete aquaculture tank facility"
                 referrerPolicy="no-referrer"
               />
             </div>

@@ -34,7 +34,7 @@ function NewsDetail() {
     );
   }
 
-  const related = EDITORIAL_INSIGHTS.filter((item) => item.id !== article.id);
+  const related = EDITORIAL_INSIGHTS.filter((item) => item.id !== article.id).slice(0, 3);
 
   return (
     <div className="news-detail-page">
@@ -61,6 +61,7 @@ function NewsDetail() {
             <img
               src={article.image}
               alt={article.alt}
+              className={article.imageClass || undefined}
               referrerPolicy="no-referrer"
             />
           </div>
@@ -100,6 +101,7 @@ function NewsDetail() {
                   <img
                     src={item.image}
                     alt={item.alt}
+                    className={item.imageClass || undefined}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />

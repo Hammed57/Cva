@@ -76,6 +76,7 @@ function GallerySection() {
                 <img
                   src={item.image}
                   alt={item.alt}
+                  className={item.imageClass || undefined}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />

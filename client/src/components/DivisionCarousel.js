@@ -127,6 +127,7 @@ function DivisionCarousel() {
                   <img
                     src={division.image}
                     alt={division.alt}
+                    className={division.imageClass || undefined}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />

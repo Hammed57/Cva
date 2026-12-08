@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import PageLoader from "./components/PageLoader";
 import "./App.css";
 
 const Home = lazy(() => import("./pages/Home"));
@@ -18,16 +19,31 @@ const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [fadingSplash, setFadingSplash] = useState(false);
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => {
+      setFadingSplash(true);
+    }, 1620);
+
+    const hideTimer = setTimeout(() => {
+      setShowSplash(false);
+    }, 2000);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(hideTimer);
+    };
+  }, []);
+
   return (
     <Router>
+      {showSplash && <PageLoader overlay fadingOut={fadingSplash} />}
       <div className="site-shell">
         <Navbar />
         <main className="site-main">
-          <Suspense
-            fallback={
-              <div className="loading-state-container">Loading page...</div>
-            }
-          >
+          <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />

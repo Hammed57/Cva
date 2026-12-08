@@ -98,6 +98,7 @@ function Services() {
                     <img
                       src={service.image}
                       alt={service.alt}
+                      className={service.imageClass || undefined}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />

@@ -8,6 +8,14 @@ import riceFarmingImg from "../assets/images/rice-farming.jpg";
 import fishHarvestImg from "../assets/images/ourbusinesses-1.png";
 import paddyFieldImg from "../assets/images/ourbusinesses-2.png";
 import smokedFishImg from "../assets/images/smoked-fish.jpg";
+import EARTHEN_POND_IMG from "../assets/images/cva_earthen_pond_hq_1796724511437.jpg";
+import COCONUT_NURSERY_IMG from "../assets/images/cva_coconut_nursery_hq_1796724514622.jpg";
+import CONCRETE_FACILITY_IMG from "../assets/images/cva_concrete_facility_hq_1796724513285.jpg";
+import TREE_NURSERY_IMG from "../assets/images/cva_tree_nursery_hq_1796724514056.jpg";
+import FISH_HARVEST_TANK_IMG from "../assets/images/cva_fish_harvest_hq.jpg";
+import PACKAGED_PRODUCE_IMG from "../assets/images/cva_packaged_produce_hq_1796724515215.jpg";
+import FACILITY_CONSTRUCTION_IMG from "../assets/images/cva_facility_build_hq_1796724514008.jpg";
+import POND_SPECIALISTS_IMG from "../assets/images/cva_pond_specialists_hq.jpg";
 
 export const COMPANY_INFO = {
   name: "CVA Group",
@@ -39,7 +47,15 @@ export const IMAGES = {
   riceFarming: riceFarmingImg,
   fishHarvest: fishHarvestImg,
   paddyField: paddyFieldImg,
-  smokedFish: smokedFishImg
+  smokedFish: smokedFishImg,
+  earthenPond: EARTHEN_POND_IMG,
+  coconutNursery: COCONUT_NURSERY_IMG,
+  concreteFacility: CONCRETE_FACILITY_IMG,
+  treeNursery: TREE_NURSERY_IMG,
+  fishHarvestTank: FISH_HARVEST_TANK_IMG,
+  packagedProduce: PACKAGED_PRODUCE_IMG,
+  facilityConstruction: FACILITY_CONSTRUCTION_IMG,
+  pondSpecialists: POND_SPECIALISTS_IMG
 };
 
 export const BUSINESS_DIVISIONS = [
@@ -48,8 +64,8 @@ export const BUSINESS_DIVISIONS = [
     title: "CVA Agribusiness Development",
     description:
       "Structuring agricultural opportunities through market assessment, feasibility review, business planning, and investment-readiness advisory.",
-    image: sitePlanningImg,
-    alt: "Agribusiness specialists reviewing commercial farm layout plans on site",
+    image: COCONUT_NURSERY_IMG,
+    alt: "Sprouting coconut palm seedlings organized in a commercial CVA nursery",
     link: "/services#agribusiness-development"
   },
   {
@@ -57,8 +73,8 @@ export const BUSINESS_DIVISIONS = [
     title: "CVA Agricultural Projects",
     description:
       "Coordinating farm development planning, site assessment, agricultural infrastructure design, budgeting, and disciplined implementation monitoring.",
-    image: heroAgribusinessImg,
-    alt: "Commercial agricultural estate with irrigated fields, aquaculture ponds, and storage facilities",
+    image: CONCRETE_FACILITY_IMG,
+    alt: "Indoor commercial concrete aquaculture tank facility with ventilated walls",
     link: "/services#agricultural-project-development"
   },
   {
@@ -66,8 +82,8 @@ export const BUSINESS_DIVISIONS = [
     title: "CVA Farms",
     description:
       "Advancing structured aquaculture, crop cultivation, and integrated farming operations built around reliable production systems.",
-    image: aquacultureFacilityImg,
-    alt: "Modern commercial aquaculture facility with circular rearing tanks",
+    image: EARTHEN_POND_IMG,
+    alt: "Stocked commercial earthen catfish pond at CVA Farms",
     link: "/services#production-systems"
   },
   {
@@ -75,8 +91,8 @@ export const BUSINESS_DIVISIONS = [
     title: "CVA Value",
     description:
       "Supporting agricultural processing, post-harvest value addition, product standards, and commercial packaging planning.",
-    image: foodProcessingImg,
-    alt: "Clean industrial grain cleaning and food processing facility",
+    image: PACKAGED_PRODUCE_IMG,
+    alt: "Fresh leafy green produce packed in CVA branded retail and wholesale bags",
     link: "/services#value-addition"
   },
   {
@@ -106,8 +122,8 @@ export const SERVICES_DATA = [
     title: "Agribusiness Development",
     summary:
       "We help promoters, investors, and agricultural entrepreneurs evaluate ideas rigorously and turn promising agricultural concepts into structured, bankable enterprise plans.",
-    image: sitePlanningImg,
-    alt: "Agribusiness development specialists evaluating site plans in the field",
+    image: TREE_NURSERY_IMG,
+    alt: "Commercial tree-crop seedling nursery developed under structured agricultural planning",
     deliverables: [
       "Opportunity assessment",
       "Preliminary market review",
@@ -123,8 +139,8 @@ export const SERVICES_DATA = [
     title: "Agricultural Project Development",
     summary:
       "From site preparation to operational commissioning, we coordinate the technical, infrastructural, and financial building blocks required to execute agricultural projects cleanly.",
-    image: heroAgribusinessImg,
-    alt: "Integrated commercial farmland and agricultural project infrastructure",
+    image: FACILITY_CONSTRUCTION_IMG,
+    alt: "Construction of reinforced concrete aquaculture tanks, central drainage, and PVC plumbing",
     deliverables: [
       "Farm development planning",
       "Site assessment coordination",
@@ -140,8 +156,8 @@ export const SERVICES_DATA = [
     title: "Production Systems and Farm Operations Support",
     summary:
       "Sustainable commercial output depends on repeatable farm workflows. We work alongside project teams to establish practical aquaculture, crop, and integrated production systems.",
-    image: aquacultureFacilityImg,
-    alt: "Structured aquaculture tanks and water management system",
+    image: EARTHEN_POND_IMG,
+    alt: "Commercial earthen catfish pond stocked and managed under structured feeding routines",
     deliverables: [
       "Aquaculture and fish-farming advisory",
       "Crop and integrated-farming concepts",
@@ -156,8 +172,8 @@ export const SERVICES_DATA = [
     title: "Value Addition and Market Access",
     summary:
       "Primary production achieves stronger margins when connected to processing and dependable buyers. We design practical processing pathways, aggregation structures, and market linkages.",
-    image: foodProcessingImg,
-    alt: "Modern food processing and value-addition equipment",
+    image: PACKAGED_PRODUCE_IMG,
+    alt: "CVA branded fresh agricultural produce packaged for market distribution",
     deliverables: [
       "Processing and value-addition assessment",
       "Product and packaging planning",
@@ -172,8 +188,8 @@ export const SERVICES_DATA = [
     title: "Business Advisory and Enterprise Support",
     summary:
       "Beyond the farm gate, we support emerging and established agribusinesses with clear commercial strategy, operational diagnostics, and structured partnership growth.",
-    image: logisticsSupplyImg,
-    alt: "Agricultural commodity warehouse and commercial distribution coordination",
+    image: sitePlanningImg,
+    alt: "Agribusiness advisory specialists reviewing farm expansion plans on site",
     deliverables: [
       "Business diagnostics",
       "Market research",
@@ -303,82 +319,84 @@ export const CORE_VALUES = [
 
 export const GALLERY_ITEMS = [
   {
-    id: "integrated-estate",
-    title: "Commercial Agricultural Infrastructure",
+    id: "concrete-aquaculture-facility",
+    title: "Completed Aquaculture Tank Facility",
     category: "Agricultural Projects",
-    caption: "Coordinated land preparation, irrigation channels, aquaculture ponds, and on-site storage facilities.",
-    image: heroAgribusinessImg,
-    alt: "Aerial view of commercial agricultural plots, ponds, and storage warehouses"
+    caption: "Covered indoor concrete rearing ponds designed for controlled water exchange and commercial fish production.",
+    image: CONCRETE_FACILITY_IMG,
+    alt: "Indoor commercial concrete aquaculture facility filled with water"
   },
   {
-    id: "site-assessment",
-    title: "Field Site Assessment & Planning",
-    category: "Agribusiness Development",
-    caption: "On-site technical evaluation of farm boundaries, water access, and infrastructure layout.",
-    image: sitePlanningImg,
-    alt: "Agribusiness specialists reviewing farm layout plans outdoors"
+    id: "facility-construction-plumbing",
+    title: "Aquaculture Civil Works & Plumbing",
+    category: "Agricultural Projects",
+    caption: "Reinforced concrete tank walls, central drainage channel, and PVC water piping installed during project build-out.",
+    image: FACILITY_CONSTRUCTION_IMG,
+    alt: "Concrete aquaculture tanks under construction with central drainage and plumbing lines"
   },
   {
-    id: "aquaculture-tanks",
-    title: "Structured Aquaculture Facilities",
+    id: "earthen-catfish-pond",
+    title: "Commercial Earthen Catfish Pond",
     category: "Production Systems",
-    caption: "Covered concrete fish-rearing tanks engineered for controlled water management and commercial yield.",
-    image: aquacultureFacilityImg,
-    alt: "Rows of circular concrete aquaculture rearing tanks under a steel roof"
+    caption: "Open earthen pond stocked at commercial density and managed under disciplined feeding and water routines.",
+    image: EARTHEN_POND_IMG,
+    alt: "Open earthen catfish pond actively stocked with fish"
   },
   {
-    id: "value-addition",
-    title: "Agro-Processing & Value Addition",
-    category: "Value Addition",
-    caption: "Hygienic grain cleaning, milling, and standardized packaging systems for commercial markets.",
-    image: foodProcessingImg,
-    alt: "Stainless steel grain milling and packaging equipment"
-  },
-  {
-    id: "supply-chain",
-    title: "Aggregation & Market Distribution",
-    category: "Market Access",
-    caption: "Organized commodity storage and regional transport coordination linking farms to buyers.",
-    image: logisticsSupplyImg,
-    alt: "Agricultural commodity depot and cargo distribution truck"
-  },
-  {
-    id: "capacity-building",
-    title: "Field Training & Operations Support",
-    category: "Capacity Development",
-    caption: "Hands-on agronomic and enterprise instruction equipping farm teams with practical systems.",
-    image: capacityAcademyImg,
-    alt: "Instructor leading an agricultural field training session with young operators"
-  },
-  {
-    id: "rice-cultivation",
-    title: "Irrigated Crop Cultivation",
+    id: "high-density-fish-harvest",
+    title: "High-Density Rearing & Harvest Tank",
     category: "Production Systems",
-    caption: "Structured paddy cultivation focused on water stewardship and consistent crop development.",
-    image: riceFarmingImg,
-    alt: "Irrigated green rice terraces in daylight"
+    caption: "Mature catfish stock ready for grading, post-harvest handling, and commercial market off-take.",
+    image: FISH_HARVEST_TANK_IMG,
+    alt: "Concrete fish tank densely stocked with harvest-size catfish"
   },
   {
-    id: "aquaculture-harvest",
-    title: "Fishery Handling & Post-Harvest Care",
+    id: "broodstock-pond-operations",
+    title: "Broodstock Selection & Pond Operations",
+    category: "Farm Operations",
+    caption: "Aquaculture specialists conducting hands-on fish handling and broodstock inspection in active farm ponds.",
+    image: POND_SPECIALISTS_IMG,
+    imageClass: "cva-img-upper",
+    alt: "Two aquaculture team members standing in a pond holding large live fish broodstock"
+  },
+  {
+    id: "cva-packaged-produce",
+    title: "CVA Branded Produce Packaging",
     category: "Value Addition",
-    caption: "Fresh fishery harvest handling designed to preserve quality prior to processing or market delivery.",
-    image: fishHarvestImg,
-    alt: "Fresh fish harvest preserved in ice crate"
+    caption: "Fresh leafy green vegetables sorted and packed under the CVA Farms quality label for retail and institutional buyers.",
+    image: PACKAGED_PRODUCE_IMG,
+    alt: "Packaged fresh green vegetables bearing CVA Farms quality branding"
+  },
+  {
+    id: "coconut-seedling-nursery",
+    title: "Coconut Palm Seedling Nursery",
+    category: "Crop Development",
+    caption: "Healthy sprouted coconut seednuts raised for commercial plantation establishment and outgrower supply.",
+    image: COCONUT_NURSERY_IMG,
+    alt: "Rows of sprouted coconut palm seedlings in a farm nursery"
+  },
+  {
+    id: "plantation-crop-nursery",
+    title: "Shaded Tree-Crop Nursery Operations",
+    category: "Crop Development",
+    caption: "Poly-bagged perennial tree-crop seedlings managed under shade to ensure strong field establishment.",
+    image: TREE_NURSERY_IMG,
+    alt: "Dense shaded nursery of healthy green tree-crop seedlings"
   }
 ];
 
 export const EDITORIAL_INSIGHTS = [
   {
     id: "structuring-bankable-agribusiness-projects",
-    category: "Project Development",
-    date: "Reference Brief",
+    filterGroup: "Business Insights",
+    category: "Business Insights",
+    date: "Advisory Brief",
     readTime: "4 min read",
     title: "Structuring Agricultural Opportunities into Commercially Viable Enterprises",
     excerpt:
       "Why disciplined feasibility review, realistic project budgeting, and connected off-take planning must precede capital deployment in Nigerian agribusiness.",
-    image: sitePlanningImg,
-    alt: "Agribusiness project specialists reviewing site plans on a farm",
+    image: FACILITY_CONSTRUCTION_IMG,
+    alt: "Concrete aquaculture tank infrastructure under construction with central drainage",
     body: [
       "Across Nigeria and wider African agricultural markets, strong natural demand for food and industrial inputs does not automatically translate into profitable farm enterprises. Many agricultural initiatives struggle not because the underlying commodity lacks demand, but because project design stops at primary cultivation.",
       "A commercially viable agribusiness requires an integrated blueprint before land clearing or tank construction begins. That starts with an objective opportunity assessment and preliminary market review—clarifying target buyers, seasonal pricing dynamics, input availability, and logistics realities.",
@@ -387,14 +405,15 @@ export const EDITORIAL_INSIGHTS = [
   },
   {
     id: "commercial-aquaculture-operational-discipline",
-    category: "Production Systems",
-    date: "Reference Brief",
+    filterGroup: "Business Insights",
+    category: "Business Insights",
+    date: "Operations Brief",
     readTime: "4 min read",
     title: "Operational Systems in Commercial Aquaculture and Integrated Farming",
     excerpt:
       "How water quality routines, feed conversion tracking, and structured production scheduling support consistent fish-farming performance.",
-    image: aquacultureFacilityImg,
-    alt: "Commercial aquaculture facility with organized fish rearing tanks",
+    image: FISH_HARVEST_TANK_IMG,
+    alt: "Commercial concrete rearing tank densely stocked with mature catfish",
     body: [
       "Aquaculture remains one of the fastest-growing segments of commercial protein production in Nigeria, yet farm profitability is highly sensitive to daily operational discipline. Feed efficiency, water exchange schedules, stocking density, and biosecurity determine whether a cycle meets commercial targets.",
       "Moving from informal pond management to structured production systems requires clear standard operating procedures, regular biometric sampling, and accurate input record-keeping. Integrating aquaculture with complementary crop systems can also improve resource efficiency where site conditions allow.",
@@ -403,18 +422,87 @@ export const EDITORIAL_INSIGHTS = [
   },
   {
     id: "value-addition-and-aggregation-linkages",
-    category: "Market Access",
-    date: "Reference Brief",
+    filterGroup: "Business Insights",
+    category: "Business Insights",
+    date: "Value Chain Brief",
     readTime: "3 min read",
     title: "Connecting Farm Production to Value Addition and Structured Market Access",
     excerpt:
       "Reducing post-harvest losses and strengthening commercial resilience through processing assessment, packaging planning, and off-taker coordination.",
-    image: logisticsSupplyImg,
-    alt: "Agricultural commodity warehouse and logistics loading bay",
+    image: PACKAGED_PRODUCE_IMG,
+    alt: "CVA branded packaged fresh leafy produce ready for market distribution",
     body: [
       "Selling raw commodities at the farm gate immediately after harvest often exposes producers to peak-supply price pressure and high post-harvest spoilage. Structured value addition and coordinated market access address both constraints together.",
       "Assessing whether to clean, dry, mill, smoke, or package agricultural output requires evaluating processing costs alongside genuine buyer specifications. Equally important is organizing aggregation volumes so processors and institutional off-takers can rely on consistent quality and delivery schedules.",
       "CVA Value and CVA Market Access & Distribution bridge this gap by aligning post-harvest planning, packaging standards, aggregation logistics, and commercial off-taker relationships into a cohesive value chain."
+    ]
+  },
+  {
+    id: "indoor-concrete-aquaculture-infrastructure",
+    filterGroup: "Project Updates",
+    category: "Project Updates",
+    date: "Infrastructure Focus",
+    readTime: "3 min read",
+    title: "Engineered Concrete Hatchery and Rearing Facilities for Year-Round Aquaculture",
+    excerpt:
+      "How purpose-built concrete ponds, ventilated housing, and central drainage networks improve water stewardship and harvest predictability.",
+    image: CONCRETE_FACILITY_IMG,
+    alt: "Indoor commercial concrete aquaculture tank facility filled with water",
+    body: [
+      "Reliable commercial aquaculture depends heavily on physical farm infrastructure. Poor pond sealing, inadequate drainage slopes, and unplanned plumbing layouts create recurring water-quality bottlenecks and unnecessary maintenance expenses once stocking begins.",
+      "Covered concrete tank facilities—combining ventilated block walls, daylight roof trusses, dedicated PVC supply manifolds, and central effluent drainage channels—allow farm teams to monitor stocking density, water exchange, and grading systematically across seasons.",
+      "Through CVA Agricultural Projects, infrastructure planning and civil implementation monitoring ensure pond geometry, water capacity, and workflow layout support sustainable commercial production from day one."
+    ]
+  },
+  {
+    id: "tree-crop-and-coconut-nursery-establishment",
+    filterGroup: "Project Updates",
+    category: "Project Updates",
+    date: "Crop Development",
+    readTime: "3 min read",
+    title: "Building High-Survival Perennial Tree-Crop and Coconut Nurseries",
+    excerpt:
+      "Why disciplined seedling selection, shaded nursery management, and phased land preparation anchor viable plantation ventures.",
+    image: COCONUT_NURSERY_IMG,
+    alt: "Rows of sprouted coconut palm seedlings in a commercial nursery",
+    body: [
+      "Long-cycle tree crops such as coconut and plantation perennials require patient, disciplined establishment long before field transplanting. Weak planting material or uneven nursery care reduces field survival rates and delays commercial maturity.",
+      "Structured nursery operations focus on uniform seednut selection, clean moisture management, regulated shade protection, and timely culling prior to field layout. Pairing nursery readiness with soil and land preparation keeps planting schedules aligned with optimal rainfall windows.",
+      "CVA Group supports agricultural promoters and farm managers in planning nursery budgets, operational routines, and downstream market pathways for perennial crop enterprises."
+    ]
+  },
+  {
+    id: "cva-group-integrated-port-harcourt-platform",
+    filterGroup: "Company Announcements",
+    category: "Company Announcements",
+    date: "Corporate Overview",
+    readTime: "3 min read",
+    title: "Advancing Structured Agribusiness Development Across Nigeria and Africa",
+    excerpt:
+      "Operating from Port Harcourt, Rivers State, CVA Multi Services Nigeria Limited aligns six specialized business divisions across the agricultural value chain.",
+    image: EARTHEN_POND_IMG,
+    alt: "Commercial earthen catfish pond operated under structured CVA farm systems",
+    body: [
+      "CVA Group operates through CVA Multi Services Nigeria Limited (RC: 1334003) from Port Harcourt, Rivers State, with a clear mandate: turning under-structured agricultural potential into disciplined, commercially viable enterprises across Nigeria and wider African markets.",
+      "Under the leadership of Chairman Chekwube Victor Azuka, the platform integrates six complementary categories—CVA Agribusiness Development, CVA Agricultural Projects, CVA Farms, CVA Value, CVA Market Access & Distribution, and CVA Academy—so promoters and partners do not face fragmented advisory or disconnected farm operations.",
+      "From initial feasibility reviews and agricultural infrastructure coordination to active pond production, packaged food value addition, and capacity building, our team welcomes project enquiries from investors, landowners, and institutional stakeholders."
+    ]
+  },
+  {
+    id: "nigerian-aquaculture-and-value-chain-demand",
+    filterGroup: "Industry Updates",
+    category: "Industry Updates",
+    date: "Sector Perspective",
+    readTime: "3 min read",
+    title: "Growing Demand for Structured Aquaculture and Packaged Farm Produce in Nigeria",
+    excerpt:
+      "Urban food demand across Port Harcourt and major Nigerian cities continues to favor producers who combine reliable supply with clean post-harvest packaging.",
+    image: TREE_NURSERY_IMG,
+    alt: "Shaded commercial plantation tree-crop nursery supporting structured agriculture",
+    body: [
+      "Across Nigeria's urban centers, institutional buyers, food processors, and retail households increasingly prioritize consistent supply, hygienic handling, and predictable product grading over informal spot-market purchasing.",
+      "This shift creates clear commercial advantages for structured aquaculture enterprises and organized crop-nursery operators that plan stocking, water stewardship, harvest timing, and branded packaging as connected stages.",
+      "By bridging production support with aggregation and value-chain advisory, CVA Group helps agricultural ventures meet the operational reliability required by modern domestic and regional food markets."
     ]
   }
 ];

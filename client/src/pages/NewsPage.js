@@ -33,8 +33,14 @@ function NewsPage() {
         const raw = response.data && Array.isArray(response.data.articles)
           ? response.data.articles
           : [];
+        const AGRI_RE = /\b(agribusiness|agriculture|agricultural|aquaculture|fish\s*farm(?:ing)?|catfish|tilapia|food\s*processing|value\s*chain|water\s*ph|crop\s*production|farming)\b/i;
+        const NOISE_RE = /\b(newfoundland|scottish\s*castle|shooting\s*lodge|fda|recall|herring|andhra\s*pradesh|telangana|naidu|usda|presbyopia|bjp)\b/i;
         const formatted = raw
-          .filter((article) => article && article.title && article.title !== "[Removed]")
+          .filter((article) => {
+            if (!article || !article.title || article.title === "[Removed]") return false;
+            const text = `${article.title} ${article.description || ""}`;
+            return AGRI_RE.test(text) && !NOISE_RE.test(text);
+          })
           .slice(0, 4)
           .map((article, index) => ({
             id: `industry-${index}`,
@@ -46,7 +52,7 @@ function NewsPage() {
               article.description ||
               "External agricultural industry report retrieved via News feed.",
             content: article.content || article.description || "",
-            image: article.urlToImage || IMAGES.riceFarming,
+            image: article.urlToImage || IMAGES.earthenPond,
             alt: article.title,
             date: article.publishedAt
               ? new Date(article.publishedAt).toLocaleDateString("en-GB", {
@@ -77,7 +83,7 @@ function NewsPage() {
       EDITORIAL_INSIGHTS.map((item) => ({
         ...item,
         type: "internal",
-        filterGroup: "Business Insights",
+        filterGroup: item.filterGroup || "Business Insights",
         source: "CVA Group Editorial"
       })),
     []
@@ -112,6 +118,7 @@ function NewsPage() {
               <img
                 src={featuredArticle.image}
                 alt={featuredArticle.alt}
+                className={featuredArticle.imageClass || undefined}
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -187,10 +194,11 @@ function NewsPage() {
                     <img
                       src={article.image}
                       alt={article.alt}
+                      className={article.imageClass || undefined}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
-                        e.currentTarget.src = IMAGES.riceFarming;
+                        e.currentTarget.src = IMAGES.earthenPond;
                       }}
                     />
                   </div>

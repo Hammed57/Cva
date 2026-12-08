@@ -239,6 +239,14 @@
   object-fit: cover;
 }
 
+.image-fallback-frame img.cva-img-upper {
+  object-position: center 20%;
+}
+
+.image-fallback-frame img.cva-img-top {
+  object-position: top center;
+}
+
 .loading-state-container {
   min-height: 60vh;
   display: flex;

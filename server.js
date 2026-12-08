@@ -27,6 +27,9 @@ app.all('/api/news/blog', async (req, res, next) => {
   }
 });
 
+// Serve uploaded workspace public assets (e.g., /assets/aistudio/...)
+app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
+
 // Serve static React build after API routes
 const buildDir = path.join(__dirname, 'client', 'build');
 app.use(express.static(buildDir));

@@ -121,7 +121,20 @@
 
 .cva-footer-bottom p {
   font-size: 0.8125rem;
-  color: rgba(247, 246, 242, 0.68);
+  color: rgba(247, 246, 242, 0.72);
+}
+
+.cva-footer-credit-link {
+  color: var(--text-inverse);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(247, 246, 242, 0.35);
+  padding-bottom: 1px;
+  transition: border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.cva-footer-credit-link:hover {
+  border-bottom-color: #ffffff;
+  opacity: 0.9;
 }
 
 @media (max-width: 1024px) {
