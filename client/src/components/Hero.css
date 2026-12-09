@@ -94,7 +94,7 @@
 }
 
 .cva-hero-aside-media {
-  height: 138px;
+  height: 170px;
   overflow: hidden;
 }
 
@@ -102,6 +102,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 48%;
 }
 
 .cva-hero-aside-body {

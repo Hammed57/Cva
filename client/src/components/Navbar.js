@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
-import LogoMark from "../assets/icons/cva-logo.svg";
+import LogoMark from "../assets/icons/cva-logo-mark.png";
 import "./Navbar.css";
 
 function Navbar() {
@@ -62,8 +62,8 @@ function Navbar() {
             src={LogoMark}
             alt=""
             className="cva-brand-mark"
-            width="30"
-            height="30"
+            width="34"
+            height="34"
           />
           <span className="cva-brand-wordmark">CVA Group</span>
         </Link>

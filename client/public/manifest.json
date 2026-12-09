@@ -3,9 +3,9 @@
   "name": "CVA Group | CVA Multi Services Nigeria Limited",
   "icons": [
     {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
     },
     {
       "src": "logo192.png",

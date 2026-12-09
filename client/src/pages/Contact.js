@@ -99,9 +99,12 @@ function Contact() {
                 <div className="cva-contact-block">
                   <h3>Telephone</h3>
                   <p>
-                    <a href="tel:+2348089846715">+234 808 984 6715</a>
-                    <br />
-                    <a href="tel:+2347033754215">+234 703 375 4215</a>
+                    {COMPANY_INFO.phones.map((phone, idx) => (
+                      <React.Fragment key={phone}>
+                        {idx > 0 && <br />}
+                        <a href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
+                      </React.Fragment>
+                    ))}
                   </p>
                 </div>
 

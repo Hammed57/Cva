@@ -52,8 +52,8 @@
 }
 
 .cva-loader-logo {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   animation: cva-breathe 1400ms ease-in-out infinite;
 }

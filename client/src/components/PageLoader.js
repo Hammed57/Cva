@@ -1,5 +1,5 @@
 import React from "react";
-import LogoMark from "../assets/icons/cva-logo.svg";
+import LogoMark from "../assets/icons/cva-logo-mark.png";
 import "./PageLoader.css";
 
 function PageLoader({ overlay = false, fadingOut = false }) {
@@ -18,8 +18,8 @@ function PageLoader({ overlay = false, fadingOut = false }) {
           <img
             src={LogoMark}
             alt=""
-            width="38"
-            height="38"
+            width="40"
+            height="40"
             className="cva-loader-logo"
           />
         </div>

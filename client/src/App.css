@@ -239,6 +239,14 @@
   object-fit: cover;
 }
 
+.image-fallback-frame img.cva-img-head {
+  object-position: center 12%;
+}
+
+.image-fallback-frame img.cva-img-team {
+  object-position: center 45%;
+}
+
 .image-fallback-frame img.cva-img-upper {
   object-position: center 20%;
 }

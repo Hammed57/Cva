@@ -1,21 +1,30 @@
 import heroAgribusinessImg from "../assets/images/hero_agribusiness_landscape_1796661176113.jpg";
-import sitePlanningImg from "../assets/images/agribusiness_site_planning_1796661175557.jpg";
+import CVA_TEAM_SITE_IMG from "../assets/images/cva_team_site_hq_1796811155050.jpg";
 import aquacultureFacilityImg from "../assets/images/commercial_aquaculture_facility_1796661176982.jpg";
 import foodProcessingImg from "../assets/images/food_processing_value_addition_1796661178170.jpg";
-import logisticsSupplyImg from "../assets/images/agro_logistics_supply_chain_1796661176914.jpg";
 import capacityAcademyImg from "../assets/images/agribusiness_capacity_academy_1796661178391.jpg";
 import riceFarmingImg from "../assets/images/rice-farming.jpg";
 import fishHarvestImg from "../assets/images/ourbusinesses-1.png";
 import paddyFieldImg from "../assets/images/ourbusinesses-2.png";
 import smokedFishImg from "../assets/images/smoked-fish.jpg";
-import EARTHEN_POND_IMG from "../assets/images/cva_earthen_pond_hq_1796724511437.jpg";
 import COCONUT_NURSERY_IMG from "../assets/images/cva_coconut_nursery_hq_1796724514622.jpg";
 import CONCRETE_FACILITY_IMG from "../assets/images/cva_concrete_facility_hq_1796724513285.jpg";
 import TREE_NURSERY_IMG from "../assets/images/cva_tree_nursery_hq_1796724514056.jpg";
 import FISH_HARVEST_TANK_IMG from "../assets/images/cva_fish_harvest_hq.jpg";
 import PACKAGED_PRODUCE_IMG from "../assets/images/cva_packaged_produce_hq_1796724515215.jpg";
 import FACILITY_CONSTRUCTION_IMG from "../assets/images/cva_facility_build_hq_1796724514008.jpg";
-import POND_SPECIALISTS_IMG from "../assets/images/cva_pond_specialists_hq.jpg";
+import TWIN_PONDS_IMG from "../assets/images/cva_twin_ponds_hq_1796810334057.jpg";
+import INTEGRATED_FARM_IMG from "../assets/images/cva_integrated_farm_real_hq.jpg";
+import CATFISH_HANDLER_IMG from "../assets/images/cva_catfish_handler_hq.jpg";
+import POND_EXCAVATION_IMG from "../assets/images/cva_pond_excavation_hq_1796810336255.jpg";
+import HATCHERY_MASONRY_IMG from "../assets/images/cva_hatchery_masonry_real_hq.jpg";
+import HATCHERY_EARTHWORK_IMG from "../assets/images/cva_hatchery_earthwork_hq.jpg";
+import GOAT_LIVESTOCK_IMG from "../assets/images/cva_goat_livestock_hq.jpg";
+import CATTLE_PEN_IMG from "../assets/images/cva_cattle_pen_hq.jpg";
+import MAIZE_PLOTS_IMG from "../assets/images/cva_maize_plots_real_hq.jpg";
+import PLANTAIN_FARM_IMG from "../assets/images/cva_plantain_farm_hq.jpg";
+import CROP_BEDS_IMG from "../assets/images/cva_crop_beds_hq.jpg";
+import PINEAPPLE_LOGISTICS_IMG from "../assets/images/cva_pineapple_logistics_hq_1796810334142.jpg";
 
 export const COMPANY_INFO = {
   name: "CVA Group",
@@ -25,37 +34,54 @@ export const COMPANY_INFO = {
   rcNumber: "RC: 1334003",
   address: "No. 4 Paradise Close, Iwofe, Port Harcourt, Rivers State, Nigeria",
   email: "info@cvagroup.com.ng",
-  phones: ["+234 808 984 6715", "+234 703 375 4215"],
+  phones: ["+234 808 984 6715", "+234 703 375 4215", "+234 703 810 0100"],
   website: "www.cvagroup.com.ng",
   websiteUrl: "https://www.cvagroup.com.ng",
+  socials: {
+    facebook: "https://www.facebook.com/share/1DiLwBV9tM",
+    instagram: "https://www.instagram.com/cvamultiservicenigltd"
+  },
   geographicFocus: "Port Harcourt, Rivers State, Nigeria — serving Nigeria and wider African markets",
   chairman: {
     name: "Chekwube Victor Azuka",
     title: "Chairman, CVA Group",
     summary:
-      "As Chairman of CVA Group, Chekwube Victor Azuka leads the platform's corporate governance, strategic direction, and enterprise development mandate. Under his leadership, CVA Group focuses on structuring agricultural opportunities into disciplined, commercially viable agribusiness enterprises across Nigeria and wider African markets."
+      "As Chairman of CVA Group, Chekwube Victor Azuka leads the platform's corporate governance, strategic direction, and enterprise development mandate. Under his leadership, CVA Group focuses on structuring agricultural opportunities into disciplined, commercially viable enterprises across Nigeria and wider African markets."
   }
 };
 
 export const IMAGES = {
   hero: heroAgribusinessImg,
-  sitePlanning: sitePlanningImg,
+  sitePlanning: CVA_TEAM_SITE_IMG,
+  cvaTeam: CVA_TEAM_SITE_IMG,
   aquaculture: aquacultureFacilityImg,
   processing: foodProcessingImg,
-  logistics: logisticsSupplyImg,
+  logistics: PINEAPPLE_LOGISTICS_IMG,
   academy: capacityAcademyImg,
   riceFarming: riceFarmingImg,
   fishHarvest: fishHarvestImg,
   paddyField: paddyFieldImg,
   smokedFish: smokedFishImg,
-  earthenPond: EARTHEN_POND_IMG,
+  earthenPond: TWIN_PONDS_IMG,
+  twinPonds: TWIN_PONDS_IMG,
+  integratedFarm: INTEGRATED_FARM_IMG,
   coconutNursery: COCONUT_NURSERY_IMG,
   concreteFacility: CONCRETE_FACILITY_IMG,
   treeNursery: TREE_NURSERY_IMG,
   fishHarvestTank: FISH_HARVEST_TANK_IMG,
   packagedProduce: PACKAGED_PRODUCE_IMG,
   facilityConstruction: FACILITY_CONSTRUCTION_IMG,
-  pondSpecialists: POND_SPECIALISTS_IMG
+  pondSpecialists: CATFISH_HANDLER_IMG,
+  catfishHandler: CATFISH_HANDLER_IMG,
+  pondExcavation: POND_EXCAVATION_IMG,
+  hatcheryMasonry: HATCHERY_MASONRY_IMG,
+  hatcheryEarthwork: HATCHERY_EARTHWORK_IMG,
+  goatLivestock: GOAT_LIVESTOCK_IMG,
+  cattlePen: CATTLE_PEN_IMG,
+  maizePlots: MAIZE_PLOTS_IMG,
+  plantainFarm: PLANTAIN_FARM_IMG,
+  cropBeds: CROP_BEDS_IMG,
+  pineappleLogistics: PINEAPPLE_LOGISTICS_IMG
 };
 
 export const BUSINESS_DIVISIONS = [
@@ -81,9 +107,9 @@ export const BUSINESS_DIVISIONS = [
     id: "cva-farms",
     title: "CVA Farms",
     description:
-      "Advancing structured aquaculture, crop cultivation, and integrated farming operations built around reliable production systems.",
-    image: EARTHEN_POND_IMG,
-    alt: "Stocked commercial earthen catfish pond at CVA Farms",
+      "Advancing structured aquaculture, livestock, crop cultivation, and integrated farming operations built around reliable production systems.",
+    image: INTEGRATED_FARM_IMG,
+    alt: "Integrated farm compound featuring concrete aquaculture tanks, earthen water pond, and poultry housing sheds",
     link: "/services#production-systems"
   },
   {
@@ -99,9 +125,9 @@ export const BUSINESS_DIVISIONS = [
     id: "cva-market-access",
     title: "CVA Market Access & Distribution",
     description:
-      "Connecting agricultural production to reliable commercial markets through commodity aggregation, off-taker coordination, and supply-chain structuring.",
-    image: logisticsSupplyImg,
-    alt: "Agricultural aggregation warehouse and logistics loading bay",
+      "Connecting agricultural production to reliable commercial markets through commodity aggregation, input supply dispatch, and supply-chain structuring.",
+    image: PINEAPPLE_LOGISTICS_IMG,
+    alt: "Commercial truck loaded with pineapple planting suckers for farm distribution",
     link: "/services#value-addition"
   },
   {
@@ -139,8 +165,8 @@ export const SERVICES_DATA = [
     title: "Agricultural Project Development",
     summary:
       "From site preparation to operational commissioning, we coordinate the technical, infrastructural, and financial building blocks required to execute agricultural projects cleanly.",
-    image: FACILITY_CONSTRUCTION_IMG,
-    alt: "Construction of reinforced concrete aquaculture tanks, central drainage, and PVC plumbing",
+    image: HATCHERY_EARTHWORK_IMG,
+    alt: "Site excavation and foundation layout for commercial indoor aquaculture tank construction",
     deliverables: [
       "Farm development planning",
       "Site assessment coordination",
@@ -155,9 +181,9 @@ export const SERVICES_DATA = [
     number: "03",
     title: "Production Systems and Farm Operations Support",
     summary:
-      "Sustainable commercial output depends on repeatable farm workflows. We work alongside project teams to establish practical aquaculture, crop, and integrated production systems.",
-    image: EARTHEN_POND_IMG,
-    alt: "Commercial earthen catfish pond stocked and managed under structured feeding routines",
+      "Sustainable commercial output depends on repeatable farm workflows. We work alongside project teams to establish practical aquaculture, livestock, crop, and integrated production systems.",
+    image: TWIN_PONDS_IMG,
+    alt: "Twin newly developed commercial earthen aquaculture ponds ready for stocked operations",
     deliverables: [
       "Aquaculture and fish-farming advisory",
       "Crop and integrated-farming concepts",
@@ -188,8 +214,9 @@ export const SERVICES_DATA = [
     title: "Business Advisory and Enterprise Support",
     summary:
       "Beyond the farm gate, we support emerging and established agribusinesses with clear commercial strategy, operational diagnostics, and structured partnership growth.",
-    image: sitePlanningImg,
-    alt: "Agribusiness advisory specialists reviewing farm expansion plans on site",
+    image: CVA_TEAM_SITE_IMG,
+    imageClass: "cva-img-team",
+    alt: "CVA Group leadership and operations team on site outside an aquaculture facility",
     deliverables: [
       "Business diagnostics",
       "Market research",
@@ -269,7 +296,7 @@ export const WHY_CHOOSE_CVA = [
     number: "04",
     title: "Practical Sector Experience",
     description:
-      "Our work spans aquaculture, crop systems, post-harvest handling, aggregation, and enterprise operations across Nigerian market conditions."
+      "Our work spans aquaculture, livestock, crop systems, post-harvest handling, aggregation, and enterprise operations across Nigerian market conditions."
   },
   {
     number: "05",
@@ -327,61 +354,93 @@ export const GALLERY_ITEMS = [
     alt: "Indoor commercial concrete aquaculture facility filled with water"
   },
   {
-    id: "facility-construction-plumbing",
-    title: "Aquaculture Civil Works & Plumbing",
+    id: "hatchery-masonry-build",
+    title: "Indoor Hatchery Tank Masonry",
     category: "Agricultural Projects",
-    caption: "Reinforced concrete tank walls, central drainage channel, and PVC water piping installed during project build-out.",
-    image: FACILITY_CONSTRUCTION_IMG,
-    alt: "Concrete aquaculture tanks under construction with central drainage and plumbing lines"
+    caption: "Reinforced concrete block masonry walls constructed for compartmentalized indoor hatchery and fingerling tanks.",
+    image: HATCHERY_MASONRY_IMG,
+    alt: "Reinforced concrete block masonry hatchery tanks under construction"
   },
   {
-    id: "earthen-catfish-pond",
-    title: "Commercial Earthen Catfish Pond",
+    id: "earthen-pond-excavation",
+    title: "Commercial Earthen Pond Excavation",
+    category: "Agricultural Projects",
+    caption: "Engineered excavation and sloping of multi-bay earthen pond infrastructure prior to water impoundment and stocking.",
+    image: POND_EXCAVATION_IMG,
+    alt: "Excavated commercial laterite earthen pond basin under development"
+  },
+  {
+    id: "twin-earthen-aquaculture-ponds",
+    title: "Twin Commercial Earthen Ponds",
     category: "Production Systems",
-    caption: "Open earthen pond stocked at commercial density and managed under disciplined feeding and water routines.",
-    image: EARTHEN_POND_IMG,
-    alt: "Open earthen catfish pond actively stocked with fish"
+    caption: "Impounded twin earthen fish ponds engineered for phased grow-out cycles, water retention, and commercial harvest management.",
+    image: TWIN_PONDS_IMG,
+    alt: "Twin rectangular earthen aquaculture ponds filled with water"
   },
   {
-    id: "high-density-fish-harvest",
-    title: "High-Density Rearing & Harvest Tank",
+    id: "integrated-farm-compound",
+    title: "Integrated Aquaculture & Livestock Compound",
     category: "Production Systems",
-    caption: "Mature catfish stock ready for grading, post-harvest handling, and commercial market off-take.",
-    image: FISH_HARVEST_TANK_IMG,
-    alt: "Concrete fish tank densely stocked with harvest-size catfish"
+    caption: "Integrated farm site uniting concrete rearing tanks, earthen holding water, and ventilated poultry/livestock housing sheds.",
+    image: INTEGRATED_FARM_IMG,
+    alt: "Integrated farm compound with concrete aquaculture tanks, earthen pond, and poultry sheds"
   },
   {
-    id: "broodstock-pond-operations",
-    title: "Broodstock Selection & Pond Operations",
+    id: "catfish-broodstock-inspection",
+    title: "Catfish Broodstock & Harvest Handling",
     category: "Farm Operations",
-    caption: "Aquaculture specialists conducting hands-on fish handling and broodstock inspection in active farm ponds.",
-    image: POND_SPECIALISTS_IMG,
-    imageClass: "cva-img-upper",
-    alt: "Two aquaculture team members standing in a pond holding large live fish broodstock"
+    caption: "Hands-on farm inspection and sorting of mature golden catfish stock for broodstock management and market harvest.",
+    image: CATFISH_HANDLER_IMG,
+    imageClass: "cva-img-head",
+    alt: "Farm specialist in high-visibility vest holding a large live catfish"
   },
   {
-    id: "cva-packaged-produce",
-    title: "CVA Branded Produce Packaging",
-    category: "Value Addition",
-    caption: "Fresh leafy green vegetables sorted and packed under the CVA Farms quality label for retail and institutional buyers.",
-    image: PACKAGED_PRODUCE_IMG,
-    alt: "Packaged fresh green vegetables bearing CVA Farms quality branding"
+    id: "goat-ruminant-unit",
+    title: "Small Ruminant & Goat Livestock Unit",
+    category: "Livestock Operations",
+    caption: "Structured pen feeding and fresh forage management supporting healthy herd nutrition and small-ruminant production.",
+    image: GOAT_LIVESTOCK_IMG,
+    alt: "Healthy goats feeding on fresh green forage inside a farm livestock pen"
   },
   {
-    id: "coconut-seedling-nursery",
-    title: "Coconut Palm Seedling Nursery",
+    id: "cattle-husbandry-unit",
+    title: "Cattle Husbandry & Pasture Management",
+    category: "Livestock Operations",
+    caption: "Managed cattle feeding routines designed to stabilize herd conditioning and integrate livestock nutrition with farm by-products.",
+    image: CATTLE_PEN_IMG,
+    alt: "White Zebu cattle feeding inside a clean managed livestock enclosure"
+  },
+  {
+    id: "maize-row-cultivation",
+    title: "Commercial Maize Crop Rows",
     category: "Crop Development",
-    caption: "Healthy sprouted coconut seednuts raised for commercial plantation establishment and outgrower supply.",
-    image: COCONUT_NURSERY_IMG,
-    alt: "Rows of sprouted coconut palm seedlings in a farm nursery"
+    caption: "Vegetative-stage maize cultivation plots organized along clear access rows for weeding, nutrition, and yield monitoring.",
+    image: MAIZE_PLOTS_IMG,
+    alt: "Healthy tall green maize rows cultivated along a farm access path"
   },
   {
-    id: "plantation-crop-nursery",
-    title: "Shaded Tree-Crop Nursery Operations",
+    id: "plantain-plantation-grove",
+    title: "Established Plantain Plantation Block",
     category: "Crop Development",
-    caption: "Poly-bagged perennial tree-crop seedlings managed under shade to ensure strong field establishment.",
-    image: TREE_NURSERY_IMG,
-    alt: "Dense shaded nursery of healthy green tree-crop seedlings"
+    caption: "Managed perennial plantain stools integrated within CVA crop development plots for steady seasonal bunch harvests.",
+    image: PLANTAIN_FARM_IMG,
+    alt: "Lush green plantain trees growing in a structured plantation block"
+  },
+  {
+    id: "prepared-crop-beds-water-tower",
+    title: "Prepared Crop Beds & Water Infrastructure",
+    category: "Crop Development",
+    caption: "Cleared and mulched vegetable plots paired with overhead borehole water storage for reliable year-round irrigation.",
+    image: CROP_BEDS_IMG,
+    alt: "Prepared mulched crop cultivation beds with an overhead farm water tower"
+  },
+  {
+    id: "pineapple-sucker-logistics",
+    title: "Planting Material & Agro-Logistics",
+    category: "Market Access",
+    caption: "Bulk mobilization and road dispatch of graded pineapple planting suckers across outgrower and commercial farm sites.",
+    image: PINEAPPLE_LOGISTICS_IMG,
+    alt: "Truck loaded with green pineapple planting suckers for regional agricultural distribution"
   }
 ];
 
@@ -416,7 +475,7 @@ export const EDITORIAL_INSIGHTS = [
     alt: "Commercial concrete rearing tank densely stocked with mature catfish",
     body: [
       "Aquaculture remains one of the fastest-growing segments of commercial protein production in Nigeria, yet farm profitability is highly sensitive to daily operational discipline. Feed efficiency, water exchange schedules, stocking density, and biosecurity determine whether a cycle meets commercial targets.",
-      "Moving from informal pond management to structured production systems requires clear standard operating procedures, regular biometric sampling, and accurate input record-keeping. Integrating aquaculture with complementary crop systems can also improve resource efficiency where site conditions allow.",
+      "Moving from informal pond management to structured production systems requires clear standard operating procedures, regular biometric sampling, and accurate input record-keeping. Integrating aquaculture with complementary crop and livestock systems also improves resource efficiency where site conditions allow.",
       "Through CVA Farms and Production Systems Support, advisory engagements focus on practical workflows—helping farm operators plan stocking cycles, structure team responsibilities, and align harvest schedules with reliable buyers."
     ]
   },
@@ -480,8 +539,8 @@ export const EDITORIAL_INSIGHTS = [
     title: "Advancing Structured Agribusiness Development Across Nigeria and Africa",
     excerpt:
       "Operating from Port Harcourt, Rivers State, CVA Multi Services Nigeria Limited aligns six specialized business divisions across the agricultural value chain.",
-    image: EARTHEN_POND_IMG,
-    alt: "Commercial earthen catfish pond operated under structured CVA farm systems",
+    image: INTEGRATED_FARM_IMG,
+    alt: "Integrated farm compound featuring concrete aquaculture tanks, earthen water pond, and poultry housing",
     body: [
       "CVA Group operates through CVA Multi Services Nigeria Limited (RC: 1334003) from Port Harcourt, Rivers State, with a clear mandate: turning under-structured agricultural potential into disciplined, commercially viable enterprises across Nigeria and wider African markets.",
       "Under the leadership of Chairman Chekwube Victor Azuka, the platform integrates six complementary categories—CVA Agribusiness Development, CVA Agricultural Projects, CVA Farms, CVA Value, CVA Market Access & Distribution, and CVA Academy—so promoters and partners do not face fragmented advisory or disconnected farm operations.",
@@ -497,8 +556,8 @@ export const EDITORIAL_INSIGHTS = [
     title: "Growing Demand for Structured Aquaculture and Packaged Farm Produce in Nigeria",
     excerpt:
       "Urban food demand across Port Harcourt and major Nigerian cities continues to favor producers who combine reliable supply with clean post-harvest packaging.",
-    image: TREE_NURSERY_IMG,
-    alt: "Shaded commercial plantation tree-crop nursery supporting structured agriculture",
+    image: TWIN_PONDS_IMG,
+    alt: "Twin commercial earthen aquaculture ponds constructed for scalable fish production",
     body: [
       "Across Nigeria's urban centers, institutional buyers, food processors, and retail households increasingly prioritize consistent supply, hygienic handling, and predictable product grading over informal spot-market purchasing.",
       "This shift creates clear commercial advantages for structured aquaculture enterprises and organized crop-nursery operators that plan stocking, water stewardship, harvest timing, and branded packaging as connected stages.",

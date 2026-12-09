@@ -46,8 +46,8 @@ function Hero() {
             <aside className="cva-hero-aside" aria-label="Corporate profile highlight">
               <div className="cva-hero-aside-media">
                 <img
-                  src={IMAGES.sitePlanning}
-                  alt="Agribusiness project specialists assessing farm development plans"
+                  src={IMAGES.cvaTeam}
+                  alt="CVA Group leadership and operations team on site outside an aquaculture facility"
                   referrerPolicy="no-referrer"
                 />
               </div>

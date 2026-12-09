@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import LogoMark from "../assets/icons/cva-logo.svg";
+import { FiFacebook, FiInstagram } from "react-icons/fi";
+import LogoMark from "../assets/icons/cva-logo-mark.png";
 import { COMPANY_INFO } from "../data/cvaData";
 import "./Footer.css";
 
@@ -29,8 +30,8 @@ function Footer() {
               <img
                 src={LogoMark}
                 alt="CVA Group Logo"
-                width="36"
-                height="36"
+                width="38"
+                height="38"
                 className="cva-footer-logo"
               />
               <div>
@@ -48,6 +49,28 @@ function Footer() {
             <p className="cva-footer-legal-id">
               Operating Company: {COMPANY_INFO.operatingCompany} · {COMPANY_INFO.rcNumber}
             </p>
+            <div className="cva-footer-socials" aria-label="Social media channels">
+              <a
+                href={COMPANY_INFO.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cva-footer-social-link"
+                aria-label="CVA Group on Facebook"
+                title="Facebook"
+              >
+                <FiFacebook aria-hidden="true" />
+              </a>
+              <a
+                href={COMPANY_INFO.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cva-footer-social-link"
+                aria-label="CVA Group on Instagram"
+                title="Instagram"
+              >
+                <FiInstagram aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <div className="cva-footer-col">
@@ -117,9 +140,12 @@ function Footer() {
                 </a>
               </p>
               <p>
-                <a href="tel:+2348089846715">+234 808 984 6715</a>
-                <br />
-                <a href="tel:+2347033754215">+234 703 375 4215</a>
+                {COMPANY_INFO.phones.map((phone, idx) => (
+                  <React.Fragment key={phone}>
+                    {idx > 0 && <br />}
+                    <a href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
+                  </React.Fragment>
+                ))}
               </p>
               <p>
                 <a
